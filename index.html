@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>ATJ NOVA — Smart E-Invoice</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar">
+      <div class="brand">
+        <img src="assets/atj_nova_logo.jpeg" alt="ATJ NOVA" />
+        <div class="brand-text">
+          <div class="name">ATJ NOVA</div>
+          <div class="tag">Smart E-Invoice</div>
+        </div>
+      </div>
+      <nav>
+        <a class="active">Invoice</a>
+        <a>Credentials</a>
+        <a>Help</a>
+      </nav>
+      <div class="version">Demo • Static Host</div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <div class="topbar-left">ATJ NOVA — FBR Digital Invoicing</div>
+        <div class="topbar-right">No domain • Hostinger demo</div>
+      </header>
+
+      <section class="content">
+        <div class="grid">
+          <div class="card card-wide">
+            <h3>Invoice Details</h3>
+            <div class="row">
+              <label>Invoice Type</label>
+              <input id="invoiceType" placeholder="e.g., B2B" />
+              <label>Invoice Date</label>
+              <input id="invoiceDate" type="date" />
+              <label>Invoice Ref No</label>
+              <input id="invoiceRefNo" placeholder="INV-001" />
+            </div>
+
+            <h4 class="sub">Seller</h4>
+            <div class="row">
+              <input id="sellerNTNCNIC" placeholder="Seller NTN / CNIC" />
+              <input id="sellerBusinessName" placeholder="Seller Business Name" />
+              <input id="sellerProvince" placeholder="Province" />
+              <input id="sellerAddress" placeholder="Address" />
+            </div>
+
+            <h4 class="sub">Buyer</h4>
+            <div class="row">
+              <input id="buyerNTNCNIC" placeholder="Buyer NTN / CNIC" />
+              <input id="buyerBusinessName" placeholder="Buyer Business Name" />
+              <input id="buyerProvince" placeholder="Province" />
+              <input id="buyerAddress" placeholder="Address" />
+            </div>
+
+            <h4 class="sub">Invoice Items</h4>
+            <div class="table-wrap">
+              <table id="itemsTable">
+                <thead>
+                  <tr>
+                    <th>#</th><th>HS Code</th><th>Description</th><th>Rate</th><th>UoM</th><th>Qty</th><th>Total</th><th>Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="itemsBody"></tbody>
+              </table>
+            </div>
+
+            <div class="actions-row">
+              <button id="addItemBtn">+ Add Item</button>
+              <button id="genJsonBtn">Generate JSON</button>
+              <button id="sendBtn" class="primary">Send to FBR</button>
+            </div>
+
+            <h4 class="sub">JSON Preview</h4>
+            <pre id="jsonPreview" class="preview">No JSON generated yet.</pre>
+          </div>
+
+          <div class="card card-narrow">
+            <h3>Credentials & Response</h3>
+            <label>Token (server config preferred)</label>
+            <textarea id="token" placeholder="Paste token only for local testing" rows="2"></textarea>
+            <label>Environment</label>
+            <select id="env"><option value="production">production</option><option value="sandbox">sandbox</option></select>
+
+            <div style="margin-top:12px">
+              <button id="mockBtn">Show Mock Response</button>
+            </div>
+
+            <h4 class="sub">FBR Response</h4>
+            <pre id="fbrResponse" class="preview">No response yet.</pre>
+
+            <div id="irnBlock" style="display:none" class="irn-block">
+              <div><strong>IRN:</strong> <span id="irnVal"></span></div>
+              <img id="qrImg" src="" alt="QR" width="140" height="140" />
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
